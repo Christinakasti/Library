@@ -1,0 +1,28 @@
+<?php
+require '../includes/auth.php';
+requireRole(1); // 1 = Member
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<title>My Loans...</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header>
+    <div class="logo">📚 Municipal Library</div>
+    <nav>
+        <a href="../dashboard.php">Dashboard</a>
+        <a href="../logout.php">Logout</a>
+    </nav>
+</header>
+<main>
+  <h1>My Loans</h1>
+    <p>This page will be implemented in Part B (CW2).</p>
+</main>
+<footer>
+    <p>&copy; <?= date('Y') ?> Municipal Library. All rights reserved.</p>
+</footer>
+</body>
+</html>
