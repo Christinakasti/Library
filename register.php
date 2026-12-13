@@ -11,23 +11,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role = $_POST['role'] ?? '';
     $code = trim($_POST['registration_code'] ?? '');
 
-    // Server-side validation
-    if (strlen($username) < 3) $errors[] = "Username must be at least 3 characters.";
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Invalid email format.";
-    if (strlen($password) < 8) $errors[] = "Password must be at least 8 characters.";
+    if (strlen($username) < 3) $errors[] = "Το όνομα χρήστη πρέπει να είναι τουλάχιστον 3 χαρακτήρες.";
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = "Μη έγκυρη μορφή email.";
+    if (strlen($password) < 8) $errors[] = "Ο κωδικός πρέπει να είναι τουλάχιστον 8 χαρακτήρες.";
 
     if ($role === 'member' && $code !== 'MEMB2026') {
-        $errors[] = "Invalid registration code for member.";
+        $errors[] = "Λάθος κωδικός εγγραφής για μέλος.";
     } elseif ($role === 'librarian' && $code !== 'LIBR2026') {
-        $errors[] = "Invalid registration code for librarian.";
+        $errors[] = "Λάθος κωδικός εγγραφής για βιβλιοθηκονόμο.";
     } elseif ($role !== 'member' && $role !== 'librarian') {
-        $errors[] = "Please select a role.";
+        $errors[] = "Παρακαλώ επιλέξτε ρόλο.";
     }
 
-    // Έλεγχος αν υπάρχει ήδη
     $stmt = $pdo->prepare("SELECT user_id FROM users WHERE email = ? OR username = ?");
     $stmt->execute([$email, $username]);
-    if ($stmt->fetch()) $errors[] = "Username or email already exists.";
+    if ($stmt->fetch()) $errors[] = "Το όνομα χρήστη ή το email υπάρχει ήδη.";
 
     if (empty($errors)) {
         $role_id = ($role === 'member') ? 1 : 2;
@@ -40,25 +38,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register - Municipal Library</title>
+    <title>Εγγραφή - Δημοτική Βιβλιοθήκη</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header>
-    <div class="logo">📚 Municipal Library</div>
+    <div class="logo">📚 Δημοτική Βιβλιοθήκη</div>
     <nav>
-        <a href="index.php">Home</a>
-        <a href="login.php">Login</a>
-        <a href="register.php">Register</a>
+        <a href="index.php">Αρχική</a>
+        <a href="login.php">Σύνδεση</a>
+        <a href="register.php">Εγγραφή</a>
     </nav>
 </header>
 <main>
     <div class="form-container">
-        <h2>Create an Account</h2>
+        <h2>Δημιουργία Λογαριασμού</h2>
         <?php if (!empty($errors)): ?>
             <div class="error-box">
                 <?php foreach ($errors as $e): ?>
@@ -67,32 +65,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         <?php endif; ?>
         <form id="registerForm" method="POST" action="register.php">
-            <label>Username:</label>
+            <label>Όνομα χρήστη:</label>
             <input type="text" name="username" id="username" required>
 
             <label>Email:</label>
             <input type="email" name="email" id="email" required>
 
-            <label>Password:</label>
+            <label>Κωδικός:</label>
             <input type="password" name="password" id="password" required>
 
-            <label>Role:</label>
+            <label>Ρόλος:</label>
             <select name="role" id="role" required>
-                <option value="">-- Select --</option>
-                <option value="member">Member</option>
-                <option value="librarian">Librarian</option>
+                <option value="">-- Επιλέξτε --</option>
+                <option value="member">Μέλος</option>
+                <option value="librarian">Βιβλιοθηκονόμος</option>
             </select>
 
-            <label>Registration Code:</label>
+            <label>Κωδικός Εγγραφής:</label>
             <input type="text" name="registration_code" id="registration_code" required>
 
-            <button type="submit">Register</button>
+            <button type="submit">Εγγραφή</button>
         </form>
-        <p>Already have an account? <a href="login.php">Login here</a></p>
+        <p>Έχετε ήδη λογαριασμό; <a href="login.php">Συνδεθείτε εδώ</a></p>
     </div>
 </main>
 <footer>
-    <p>&copy; <?= date('Y') ?> Municipal Library. All rights reserved.</p>
+    <p>&copy; <?= date('Y') ?> Δημοτική Βιβλιοθήκη. Με την επιφύλαξη παντός δικαιώματος.</p>
 </footer>
 <script src="js/validation.js"></script>
 </body>

@@ -18,32 +18,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: dashboard.php');
         exit;
     } else {
-        $error = "Invalid email or password.";
+        $error = "Λάθος email ή κωδικός.";
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Municipal Library</title>
+    <title>Σύνδεση - Δημοτική Βιβλιοθήκη</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header>
-    <div class="logo">📚 Municipal Library</div>
+    <div class="logo">📚 Δημοτική Βιβλιοθήκη</div>
     <nav>
-        <a href="index.php">Home</a>
-        <a href="login.php">Login</a>
-        <a href="register.php">Register</a>
+        <a href="index.php">Αρχική</a>
+        <a href="login.php">Σύνδεση</a>
+        <a href="register.php">Εγγραφή</a>
     </nav>
 </header>
 <main>
     <div class="form-container">
-        <h2>Login</h2>
+        <h2>Σύνδεση</h2>
         <?php if (isset($_GET['registered'])): ?>
-            <p class="success-box">Registration successful! Please log in.</p>
+            <p class="success-box">Η εγγραφή ήταν επιτυχής! Παρακαλώ συνδεθείτε.</p>
         <?php endif; ?>
         <?php if ($error): ?>
             <div class="error-box"><p><?= htmlspecialchars($error) ?></p></div>
@@ -52,16 +52,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label>Email:</label>
             <input type="email" name="email" required>
 
-            <label>Password:</label>
+            <label>Κωδικός:</label>
             <input type="password" name="password" required>
 
-            <button type="submit">Login</button>
+            <button type="submit">Σύνδεση</button>
         </form>
-        <p>Don't have an account? <a href="register.php">Register here</a></p>
+        <p>Δεν έχετε λογαριασμό; <a href="register.php">Εγγραφείτε εδώ</a></p>
     </div>
 </main>
 <footer>
-    <p>&copy; <?= date('Y') ?> Municipal Library. All rights reserved.</p>
+    <p>&copy; <?= date('Y') ?> Δημοτική Βιβλιοθήκη. Με την επιφύλαξη παντός δικαιώματος.</p>
 </footer>
 </body>
 </html>
